@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job-Scam &amp; Tech-Support Triage Kit | Valentine Onazi</title>
+<style>
+  :root {
+    --slate: #1B262C;
+    --terracotta: #B85C38;
+    --cream: #FAF6F2;
+    --border: #D8CFC8;
+    --text: #1F2421;
+    --muted: #525E69;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #F7F4F0;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 16px;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px;
+  }
+
+  header {
+    border-bottom: 3px solid var(--terracotta);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.65rem;
+    color: var(--slate);
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    color: var(--terracotta);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 4px;
+  }
+
+  .notice {
+    background: var(--cream);
+    border-left: 4px solid var(--terracotta);
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+  }
+
+  h2 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--slate);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin: 18px 0 10px;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 115px;
+    padding: 10px;
+    border: 1px solid #BFC7CE;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  button {
+    background: var(--slate);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button.primary {
+    background: var(--terracotta);
+  }
+
+  button.secondary {
+    background: #EEF1F4;
+    color: var(--slate);
+    border: 1px solid #CFD6DC;
+  }
+
+  .result-box {
+    background: #F4F6F8;
+    border: 1px solid #CFD6DC;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    display: none;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+    background: var(--slate);
+    color: #FFFFFF;
+  }
+
+  pre {
+    background: #F4F6F8;
+    border: 1px solid #CFD6DC;
+    border-radius: 6px;
+    padding: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-bottom: 8px;
+  }
+
+  ul, ol {
+    padding-left: 20px;
+    font-size: 0.9rem;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+
+  .status {
+    font-size: 0.82rem;
+    color: var(--terracotta);
+    font-weight: 600;
+    margin-left: 6px;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Job-Scam &amp; Tech-Support Triage Kit</h1>
+      <div class="subtitle">Free Browser Quick-Check Tool for Houston Job Seekers &amp; Per Scholas Alumni</div>
+      <div class="meta">Built by Valentine Onazi &bull; Client-side only (no text leaves your browser)</div>
+    </header>
+
+    <div class="notice">
+      <strong>Human-in-the-Loop Rule:</strong> No rule check or AI prompt can prove a message is safe. Remove names, phone numbers, passwords, SSNs, or bank details first, and always confirm openings directly on the employer&rsquo;s official careers page.
+    </div>
+
+    <h2>1. Instant Browser Pattern Check</h2>
+    <label for="msgInput">Paste a suspicious job text, email, or recruiter message:</label>
+    <textarea id="msgInput" placeholder="Paste message text here (personal details removed)..."></textarea>
+    <div class="btn-row">
+      <button type="button" class="primary" onclick="runScan()">Scan for Warning Signs</button>
+      <button type="button" class="secondary" onclick="loadSample()">Try Sample Message</button>
+      <button type="button" class="secondary" onclick="clearAll()">Clear</button>
+    </div>
+    <div id="scanResult" class="result-box" aria-live="polite"></div>
+
+    <h2>2. Copy-Paste Claude Second-Check Prompt</h2>
+    <pre id="claudePrompt">Act as a calm, plain-language IT security and job-search helper. Review the message below for scam or phishing warning signs. Do NOT declare it 100% safe or 100% fake.
+1) Give a risk level: Low, Medium, or High, with 2-4 specific clues quoted from the text.
+2) List anything you cannot verify from text alone (such as real domain ownership or job IDs).
+3) Give 3 concrete next steps the reader can take on the company's official website.
+4) If the reader already clicked a link or replied, give immediate account-safety steps.
+
+Message (personal info removed):
+[PASTE MESSAGE HERE]</pre>
+    <button type="button" onclick="copyPrompt()">Copy Prompt for Claude</button>
+    <span id="copyStatus" class="status"></span>
+
+    <h2>3. Quick Recovery If You Already Clicked</h2>
+    <ol>
+      <li><strong>Disconnect if a file ran:</strong> Turn off Wi-Fi on your phone or laptop before opening other accounts.</li>
+      <li><strong>Reset passwords from a clean device:</strong> Start with your main email account and enable two-factor authentication (2FA).</li>
+      <li><strong>Keep evidence &amp; alert peers calmly:</strong> Save screenshots of the sender address and share a brief heads-up if it came from a community group chat.</li>
+    </ol>
+  </div>
+
+  <script>
+    const RULES = [
+      {
+        name: "Off-platform chat request",
+        pattern: /(whatsapp|telegram|signal|text only|hangouts)/i,
+        tip: "Ask for a calendar invite sent from a verified company email domain."
+      },
+      {
+        name: "Upfront fee, check, or gift card",
+        pattern: /(gift card|crypto|bitcoin|wire|mobile check|deposit a check|equipment fee|registration fee)/i,
+        tip: "Stop replying. Legitimate employers do not ask candidates to pay for gear or deposit checks."
+      },
+      {
+        name: "Free webmail claiming to be HR",
+        pattern: /@(gmail|yahoo|outlook|hotmail|aol)\.com/i,
+        tip: "Look up the employer's official website yourself and check its Careers contact page."
+      },
+      {
+        name: "High-pressure urgency",
+        pattern: /(within 30 minutes|immediately|urgent hire|reply asap|today only|spot expires)/i,
+        tip: "Pause for 10 minutes and check whether the job ID appears on the official job board."
+      },
+      {
+        name: "Shortened link or risky attachment",
+        pattern: /(bit\.ly|tinyurl|t\.co|\.zip|\.exe)/i,
+        tip: "Do not click shortened links or open unexpected files. Visit the portal in a new tab."
+      }
+    ];
+
+    function runScan() {
+      const text = document.getElementById("msgInput").value.trim();
+      const box = document.getElementById("scanResult");
+      if (!text) {
+        box.style.display = "block";
+        box.innerHTML = "Paste a message above first to scan for common warning signs.";
+        return;
+      }
+
+      const hits = RULES.filter(r => r.pattern.test(text));
+      const level = hits.length >= 2 ? "High Warning Signals" : hits.length === 1 ? "Medium Warning Signals" : "Low Pattern Hits (Still Verify)";
+
+      let html = '<div class="badge">' + level + '</div>';
+      if (hits.length === 0) {
+        html += "<p>No preset keywords matched. Scams can still bypass keyword rules, so confirm the recruiter's domain and job ID on the company's official website.</p>";
+      } else {
+        html += "<ul>" + hits.map(h => "<li><strong>" + h.name + ":</strong> " + h.tip + "</li>").join("") + "</ul>";
+      }
+      box.innerHTML = html;
+      box.style.display = "block";
+
+      document.getElementById("claudePrompt").textContent =
+        "Act as a calm, plain-language IT security and job-search helper. Review the message below for scam or phishing warning signs. Do NOT declare it 100% safe or 100% fake.
+" +
+        "1) Give a risk level: Low, Medium, or High, with 2-4 specific clues quoted from the text.
+" +
+        "2) List anything you cannot verify from text alone (such as real domain ownership or job IDs).
+" +
+        "3) Give 3 concrete next steps the reader can take on the company's official website.
+" +
+        "4) If the reader already clicked a link or replied, give immediate account-safety steps.
+
+" +
+        "Message (personal info removed):
+" + text;
+    }
+
+    function loadSample() {
+      document.getElementById("msgInput").value =
+        "URGENT HIRE! Remote IT Support ($48/hr). Reply ASAP on Telegram to hr.team.hiring@gmail.com. We will send a mobile check for your laptop setup today only via bit.ly/example.";
+      runScan();
+    }
+
+    function clearAll() {
+      document.getElementById("msgInput").value = "";
+      document.getElementById("scanResult").style.display = "none";
+      document.getElementById("copyStatus").textContent = "";
+    }
+
+    function copyPrompt() {
+      const text = document.getElementById("claudePrompt").textContent;
+      const status = document.getElementById("copyStatus");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          status.textContent = "Copied!";
+        }).catch(() => {
+          status.textContent = "Select and copy the box above.";
+        });
+      } else {
+        status.textContent = "Select and copy the box above.";
+      }
+    }
+  </script>
+</body>
+</html>
