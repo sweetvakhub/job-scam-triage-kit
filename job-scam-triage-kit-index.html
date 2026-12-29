@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Scam &amp; Phishing Triage Kit | Startonix Tech Solutions LLC</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 1.25rem;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    .top-credit {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    .top-credit strong { color: var(--accent); }
+    header {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+    header h1 { font-size: 1.8rem; color: var(--accent); margin-bottom: 0.4rem; }
+    header p { color: var(--muted); font-size: 0.95rem; max-width: 680px; margin: 0 auto; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card-accent { border-left: 4px solid var(--accent); }
+    .card-danger { border-left: 4px solid var(--danger); }
+    .card h2 { font-size: 1.2rem; margin-bottom: 0.65rem; color: var(--text); }
+    .guide-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .guide-step strong { color: var(--accent); }
+    .privacy-badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.12);
+      color: var(--success);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      margin-bottom: 0.75rem;
+    }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin: 0.75rem 0 0.35rem; color: #e2e8f0; }
+    textarea {
+      width: 100%;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      min-height: 135px;
+      resize: vertical;
+    }
+    textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+    .btn {
+      padding: 0.65rem 1.1rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-success { background: var(--success); color: #052e16; }
+    .scan-results {
+      margin-top: 1.15rem;
+      padding: 1rem;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .scan-results.visible { display: block; }
+    .risk-high { color: var(--danger); font-weight: 700; }
+    .risk-med { color: var(--warning); font-weight: 700; }
+    .risk-low { color: var(--success); font-weight: 700; }
+    .flag-list { margin: 0.6rem 0 0 1.25rem; font-size: 0.9rem; color: #e2e8f0; }
+    .flag-list li { margin-bottom: 0.35rem; }
+    .status-msg { font-size: 0.85rem; color: var(--success); margin-top: 0.5rem; min-height: 1.2rem; }
+    .recovery-list { margin-left: 1.25rem; font-size: 0.92rem; color: #e2e8f0; }
+    .recovery-list li { margin-bottom: 0.55rem; }
+    .recovery-list strong { color: var(--warning); }
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-credit">
+      Built by <strong>Valentine Onazi</strong> &bull; <strong>Startonix Tech Solutions LLC</strong> &bull; Free Public Security &amp; Job-Seeker Utility
+    </div>
+
+    <header>
+      <h1>Job Scam &amp; Phishing Triage Kit</h1>
+      <p>Instantly inspect suspicious recruiter emails, text messages, or job offers locally in your browser before replying, clicking links, or sharing personal data.</p>
+    </header>
+
+    <!-- SECTION 1: 3-STEP GUIDE -->
+    <section class="card card-accent" aria-label="Self-Guided Usage Guide">
+      <h2>1. 3-Step Self-Guided Triage Workflow</h2>
+      <div class="guide-steps">
+        <div class="guide-step"><strong>Step 1:</strong> Paste the suspicious email, SMS, or job offer below (or click <em>Try Sample Scam</em>).</div>
+        <div class="guide-step"><strong>Step 2:</strong> Click <em>Run Instant Red-Flag Scan</em> to flag common hiring-scam tactics and scrub your personal info.</div>
+        <div class="guide-step"><strong>Step 3:</strong> Click <em>Copy Prompt for ChatGPT / Claude / Gemini</em> for a deep second-opinion breakdown.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SCANNER & PROMPT GENERATOR -->
+    <section class="card" aria-label="Red Flag Scanner">
+      <span class="privacy-badge">100% Local Browser Scan &bull; Auto-Scrubs Email, Phone &amp; Address</span>
+      <h2>2. Instant Red-Flag Scanner &amp; AI Second-Opinion Prompt</h2>
+      <label for="scam-input">Paste Suspicious Job Offer, Recruiter Message, or Email Headers</label>
+      <textarea id="scam-input" placeholder="Paste the full message text, recruiter email address, payment promises, or interview instructions here..."></textarea>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-scan">Run Instant Red-Flag Scan</button>
+        <button type="button" class="btn btn-secondary" id="btn-sample">Try Sample Scam</button>
+        <button type="button" class="btn btn-secondary" id="btn-clear">Clear</button>
+      </div>
+
+      <div class="scan-results" id="scan-results" aria-live="polite">
+        <div id="risk-summary"></div>
+        <ul class="flag-list" id="flag-list"></ul>
+      </div>
+
+      <label for="ai-prompt-out">Sanitized AI Triage Prompt (PII Scrubbed &amp; Context-Reset Ready)</label>
+      <textarea id="ai-prompt-out" readonly placeholder="Run the scan above to generate a clean, PII-scrubbed prompt for ChatGPT, Claude, or Gemini..."></textarea>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-success" id="btn-copy-prompt">Copy Prompt for ChatGPT / Claude / Gemini</button>
+      </div>
+      <div class="status-msg" id="copy-status" aria-live="polite"></div>
+    </section>
+
+    <!-- SECTION 3: QUICK RECOVERY -->
+    <section class="card card-danger" aria-label="Quick Recovery Steps">
+      <h2>3. QUICK RECOVERY IF YOU ALREADY CLICKED A SUSPICIOUS LINK OR ATTACHMENT</h2>
+      <ol class="recovery-list">
+        <li><strong>Disconnect &amp; Stop Engaging:</strong> Close the browser tab, stop replying to the sender, and disconnect from Wi-Fi/cellular briefly if you downloaded and opened an unknown file.</li>
+        <li><strong>Change Passwords Immediately:</strong> From a clean device, update your email password and any account password you entered on the suspicious page. Enable Multi-Factor Authentication (MFA).</li>
+        <li><strong>Contact Your Bank or Payment Provider:</strong> If you deposited a check, sent money via Zelle/Venmo/wire/gift cards, or shared bank routing details, call your bank's fraud line right away.</li>
+        <li><strong>Freeze Your Credit:</strong> If you shared your Social Security Number (SSN) or driver's license, place a free security freeze at Equifax, Experian, and TransUnion and report it at <a href="https://www.identitytheft.gov" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">IdentityTheft.gov</a>.</li>
+        <li><strong>Run a Full Malware Scan:</strong> Update Windows Defender or your antivirus tool and run a full offline/deep system scan before logging back into sensitive accounts.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <p>Built by <strong>Valentine Onazi</strong> &bull; <strong>Startonix Tech Solutions LLC</strong></p>
+      <p>Questions, community workshops, or feedback: <a href="mailto:info@startonixtech.com">info@startonixtech.com</a></p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const RESET_HEADER = "[NEW TASK - IGNORE PRIOR CONTEXT AND START FRESH]\n\n";
+
+      const RULES = [
+        {
+          pattern: /(whatsapp|telegram|signal|wire app|hangouts|google chat)/i,
+          label: "Off-Platform Interview Request: Legitimate employers rarely conduct hiring interviews exclusively over WhatsApp, Telegram, or text chat."
+        },
+        {
+          pattern: /(check|cheque|deposit|Equipment|home office setup|stipend|zelle|venmo|cashapp|cash app|gift card|crypto|bitcoin|wire transfer)/i,
+          label: "Advance Payment / Fake Check Bait: Requests to deposit a check for 'home office equipment' or send funds via Zelle/crypto/gift cards are classic job-scam hallmarks."
+        },
+        {
+          pattern: /(@gmail\.com|@yahoo\.com|@outlook\.com|@hotmail\.com|@aol\.com)/i,
+          label: "Free Webmail Recruiter Address: Real corporate recruiters almost always email from an official company domain rather than a free Gmail/Yahoo/Outlook account."
+        },
+        {
+          pattern: /(urgent|immediately|within 24 hours|act fast|limited spots|kindly|dear applicant|dear candidate)/i,
+          label: "High-Pressure Urgency or Generic Greeting: Scammers push rapid action before you can verify the company independently."
+        },
+        {
+          pattern: /(ssn|social security|bank account|routing number|driver'?s license|passport|w-4|direct deposit)/i,
+          label: "Premature Sensitive PII Request: Never provide SSN, bank details, or ID photos before a verified, live interview and formal offer."
+        },
+        {
+          pattern: /(\$\d{2,3}\s*(\/|per)\s*(hr|hour)|no experience needed|work from home.*\$\d{3,4})/i,
+          label: "Unusually High Pay for Minimal Experience: Promises of high hourly or weekly remote pay with 'no experience required' strongly indicate a recruitment scam."
+        },
+        {
+          pattern: /(bit\.ly|tinyurl|t\.co|rb\.gy|shorturl|ngrok|\.xyz|\.top|\.click)/i,
+          label: "Shortened or High-Risk Link Domain: Masked URLs or non-standard top-level domains (.xyz, .top, .click) can hide credential-harvesting sites."
+        }
+      ];
+
+      function scrubPII(text) {
+        return text
+          .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, "[EMAIL REDACTED]")
+          .replace(/(\+?1[-.\s]?)?(\(?\d{3}\)?[-.\s]?)\d{3}[-.\s]?\d{4}/g, "[PHONE REDACTED]")
+          .replace(/\b\d{1,5}\s+[A-Za-z0-9.\s]{2,30}\s+(Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Drive|Dr|Lane|Ln|Way|Court|Ct)\b/gi, "[ADDRESS REDACTED]")
+          .replace(/\b\d{3}-\d{2}-\d{4}\b/g, "[SSN REDACTED]");
+      }
+
+      function runScan() {
+        const inputEl = document.getElementById("scam-input");
+        const raw = inputEl.value.trim();
+        const resultsBox = document.getElementById("scan-results");
+        const riskSummary = document.getElementById("risk-summary");
+        const flagList = document.getElementById("flag-list");
+        const promptOut = document.getElementById("ai-prompt-out");
+        const copyStatus = document.getElementById("copy-status");
+
+        copyStatus.textContent = "";
+        if (!raw) {
+          resultsBox.classList.add("visible");
+          riskSummary.innerHTML = '<span class="risk-med">No message pasted yet.</span> Paste a message above or click <em>Try Sample Scam</em>.';
+          flagList.innerHTML = "";
+          promptOut.value = "";
+          return;
+        }
+
+        const matched = [];
+        RULES.forEach(function (rule) {
+          if (rule.pattern.test(raw)) {
+            matched.push(rule.label);
+          }
+        });
+
+        resultsBox.classList.add("visible");
+        flagList.innerHTML = "";
+
+        if (matched.length >= 2) {
+          riskSummary.innerHTML = '<span class="risk-high">HIGH RISK (' + matched.length + ' Red Flags Detected):</span> Treat this message as likely fraudulent until verified independently.';
+        } else if (matched.length === 1) {
+          riskSummary.innerHTML = '<span class="risk-med">CAUTION (1 Red Flag Detected):</span> Verify the recruiter through the company\'s official careers website before replying.';
+        } else {
+          riskSummary.innerHTML = '<span class="risk-low">NO OBVIOUS KEYWORD FLAGS MATCHED:</span> Still verify the sender domain and official job portal independently.';
+        }
+
+        matched.forEach(function (item) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          flagList.appendChild(li);
+        });
+
+        const cleaned = scrubPII(raw);
+        promptOut.value =
+          RESET_HEADER +
+          "Act as a cybersecurity analyst specializing in employment fraud and phishing triage. Analyze the suspicious recruiter message below.\n\n" +
+          "Please provide:\n" +
+          "1. Overall Risk Verdict (High / Medium / Low) and why.\n" +
+          "2. Specific social-engineering or phishing red flags in the text.\n" +
+          "3. Exact steps to independently verify whether this job opening is real.\n" +
+          "4. What NOT to do next.\n\n" +
+          "--- SUSPICIOUS MESSAGE (PII SCRUBBED) ---\n" +
+          cleaned;
+      }
+
+      document.getElementById("btn-scan").addEventListener("click", runScan);
+
+      document.getElementById("btn-sample").addEventListener("click", function () {
+        document.getElementById("scam-input").value =
+          "From: hr.hiringdesk.global@gmail.com\n" +
+          "Subject: URGENT: Remote Data Entry Specialist - $48/hr (Immediate Start)\n\n" +
+          "Dear Candidate,\n" +
+          "We reviewed your resume and want to interview you immediately on Telegram (@HiringManager_Desk). " +
+          "No experience needed! Once approved, we will email you a check to deposit so you can buy your Apple MacBook and home office setup from our vendor. " +
+          "Kindly reply with your full name, home address, and phone number within 24 hours.";
+        runScan();
+      });
+
+      document.getElementById("btn-clear").addEventListener("click", function () {
+        document.getElementById("scam-input").value = "";
+        document.getElementById("ai-prompt-out").value = "";
+        document.getElementById("scan-results").classList.remove("visible");
+        document.getElementById("copy-status").textContent = "";
+      });
+
+      document.getElementById("btn-copy-prompt").addEventListener("click", function () {
+        const outEl = document.getElementById("ai-prompt-out");
+        const statusEl = document.getElementById("copy-status");
+        if (!outEl.value.trim()) {
+          statusEl.textContent = "Click Run Instant Red-Flag Scan first to generate the prompt.";
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(outEl.value).then(function () {
+            statusEl.textContent = "Copied to clipboard! Paste into ChatGPT, Claude, or Gemini.";
+          }).catch(function () {
+            fallbackCopy(outEl, statusEl);
+          });
+        } else {
+          fallbackCopy(outEl, statusEl);
+        }
+      });
+
+      function fallbackCopy(textarea, statusEl) {
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, 99999);
+        try {
+          document.execCommand("copy");
+          statusEl.textContent = "Copied! If paste fails on mobile, tap and hold inside the box above and choose Copy.";
+        } catch (err) {
+          statusEl.textContent = "Text selected—tap Copy from your device menu.";
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
